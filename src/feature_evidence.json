@@ -1,0 +1,171 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-app-that-presents-an-interactive-mobile-optimized-3d-cricket-cinematic-gameplay-scene-a-star-batsman-in-the-foreground-captured-mid-lofted-shot-at-the-instant-of-bat-ball-contact-in-a-modern-international-stadium-under-evening-floodlights-with-the-crowd-softly-blurred-in-the-background",
+      "featureTitle": "Create a single-page app that presents an interactive, mobile-optimized 3D cricket “cinematic gameplay” scene: a star batsman in the foreground captured mid-lofted shot at the instant of bat/ball contact, in a modern international stadium under evening floodlights with the crowd softly blurred in the background.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CricketCinematicScenePage.tsx",
+        "frontend/src/scene/CricketSceneCanvas.tsx",
+        "frontend/src/scene/environment/StadiumEveningEnvironment.tsx",
+        "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+        "frontend/src/scene/objects/CricketBall.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-specified-cinematic-camera-and-readability-goals-third-person-close-gameplay-camera-slight-low-angle-hero-framing-shallow-depth-of-field-that-keeps-the-batsman-bat-and-ball-clearly-readable-on-phone-screens",
+      "featureTitle": "Implement the specified cinematic camera and readability goals: third-person close gameplay camera, slight low-angle “hero” framing, shallow depth of field that keeps the batsman, bat, and ball clearly readable on phone screens.",
+      "files": [
+        "frontend/src/scene/CricketSceneCanvas.tsx",
+        "frontend/src/scene/camera/useCinematicCamera.ts",
+        "frontend/src/scene/postfx/PostProcessingStack.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-match-the-requested-visual-realism-while-staying-mobile-friendly-natural-looking-face-no-uncanny-look-no-overly-sharp-pores-subtle-sweat-clean-eye-reflections-realistic-beard-hair-jersey-fabric-folds-with-simplified-logos-cricket-ball-with-visible-seam-and-subtle-rotation-motion-blur-appropriate-for-mobile",
+      "featureTitle": "Match the requested visual realism while staying “mobile-friendly”: natural-looking face (no uncanny look, no overly sharp pores), subtle sweat, clean eye reflections, realistic beard/hair; jersey fabric folds with simplified logos; cricket ball with visible seam and subtle rotation/motion blur appropriate for mobile.",
+      "files": [
+        "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+        "frontend/src/scene/objects/CricketBall.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-evening-stadium-lighting-and-atmosphere-soft-cinematic-lighting-under-floodlights-balanced-contrast-clear-visibility-on-small-screens-no-extreme-shadows-include-lightweight-atmosphere-effects-gentle-haze-soft-volumetric-impression-and-subtle-pitch-particles-at-contact-moment-while-keeping-performance-suitable-for-mobile-browsers",
+      "featureTitle": "Implement evening stadium lighting and atmosphere: soft cinematic lighting under floodlights, balanced contrast (clear visibility on small screens), no extreme shadows; include lightweight atmosphere effects (gentle haze/soft volumetric impression) and subtle pitch particles at contact moment while keeping performance suitable for mobile browsers.",
+      "files": [
+        "frontend/src/scene/CricketSceneCanvas.tsx",
+        "frontend/src/scene/atmosphere/StadiumHaze.tsx",
+        "frontend/src/scene/effects/ContactParticles.tsx",
+        "frontend/src/scene/lighting/EveningFloodlights.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-minimal-ui-overlay-for-mobile-users-that-does-not-disrupt-the-cinematic-scene-controls-help-for-rotating-zooming-the-camera-and-a-one-tap-reset-to-the-default-hero-angle-plus-a-basic-performance-toggle-e-g-quality-vs-performance-that-adjusts-rendering-settings",
+      "featureTitle": "Add a minimal UI overlay for mobile users that does not disrupt the cinematic scene: controls/help for rotating/zooming the camera (and a one-tap reset to the default hero angle), plus a basic “Performance” toggle (e.g., Quality vs Performance) that adjusts rendering settings.",
+      "files": [
+        "frontend/src/components/overlay/PerformanceBadge.tsx",
+        "frontend/src/components/overlay/SceneOverlayControls.tsx",
+        "frontend/src/pages/CricketCinematicScenePage.tsx",
+        "frontend/src/scene/CricketSceneCanvas.tsx",
+        "frontend/src/scene/perf/useRenderSettings.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-backend-provide-a-small-motoko-api-to-persist-and-fetch-user-preferences-for-the-scene-e-g-last-selected-quality-performance-mode-and-last-selected-camera-preset-keyed-by-the-authenticated-principal-when-signed-in-with-a-sensible-fallback-for-anonymous-users",
+      "featureTitle": "(Backend) Provide a small Motoko API to persist and fetch user preferences for the scene (e.g., last selected Quality/Performance mode and last selected camera preset), keyed by the authenticated principal when signed in, with a sensible fallback for anonymous users.",
+      "files": [
+        "frontend/src/components/overlay/SceneOverlayControls.tsx",
+        "frontend/src/hooks/useSceneSettings.ts",
+        "frontend/src/scene/camera/useCinematicCamera.ts",
+        "frontend/src/scene/perf/useRenderSettings.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-distinctive-visual-theme-for-the-app-s-ui-shell-layout-typography-color-system-that-fits-a-cinematic-sports-game-trailer-aesthetic-and-apply-it-consistently-across-the-overlay-ui-components-and-any-surrounding-page-elements-avoid-a-blue-purple-default-palette",
+      "featureTitle": "Add a coherent, distinctive visual theme for the app’s UI shell (layout, typography, color system) that fits a cinematic sports-game trailer aesthetic, and apply it consistently across the overlay UI components and any surrounding page elements (avoid a blue/purple default palette).",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/CricketCinematicScenePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-static-promotional-artwork-assets-matching-the-cinematic-scene-direction-hero-banner-and-app-icon-store-them-under-frontend-public-assets-generated-and-render-them-in-the-app-e-g-as-a-loading-placeholder-poster-and-as-a-share-preview-section-without-routing-images-through-the-backend",
+      "featureTitle": "Generate and include static promotional artwork assets matching the cinematic scene direction (hero/banner and app icon), store them under frontend/public/assets/generated, and render them in the app (e.g., as a loading/placeholder poster and as a share/preview section) without routing images through the backend.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/promo/PromoPreview.tsx",
+        "frontend/src/pages/CricketCinematicScenePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

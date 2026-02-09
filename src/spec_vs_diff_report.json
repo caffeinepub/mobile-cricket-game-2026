@@ -1,0 +1,82 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T19:09:53.989Z",
+  "summary": "Diff adds a mobile-oriented React Three Fiber cricket scene with overlay controls, theming, promo preview artwork references, and a Motoko backend intended to persist per-user scene settings. Several core visual/camera requirements (notably depth-of-field and realism) are not evidenced, and the backend persistence implementation appears incorrect based on how Map.add is used. A few unrequested extras (e.g., getAllSettings, admin query hook, caffeine.ai footer) are introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Implement cinematic camera with shallow depth of field that keeps the batsman, bat, and ball readable on phone screens.",
+      "reason": "While a PerspectiveCamera and OrbitControls are implemented, there is no explicit evidence in the diff summary of a depth-of-field effect being configured (e.g., DOF postprocessing parameters/shader setup). A PostProcessingStack component is referenced but its contents are not shown in the provided diff summary.",
+      "evidence": [
+        "frontend/src/scene/CricketSceneCanvas.tsx (references PostProcessingStack but no DOF details shown)",
+        "frontend/src/scene/camera/useCinematicCamera.ts (camera positions/presets but no DOF)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Match requested visual realism (natural face, subtle sweat, eye reflections, realistic hair/beard; jersey fabric folds/logos; ball seam with subtle motion/rotation impression).",
+      "reason": "The batsman is represented by simple primitive geometries (capsule/spheres/boxes) with flat-ish materials and no evidence of facial features, hair/beard, sweat, eye reflections, or jersey fabric fold detail/logos. The ball has a seam ring and rotation/trail, but the character realism aspects are not implemented per the diff.",
+      "evidence": [
+        "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+        "frontend/src/scene/objects/CricketBall.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Backend Motoko API to persist/fetch user preferences keyed by authenticated principal, with sensible fallback for anonymous users.",
+      "reason": "The backend uses `let settingsMap = Map.empty<Principal, SceneSettings>();` and later calls `settingsMap.add(caller, newSettings);` without assigning the result back to `settingsMap`. If `mo:core/Map` is immutable/persistent (typical functional map API), this would not actually store updates. Additionally, anonymous callers are explicitly trapped on save/reset rather than returning a fallback value/behavior from the backend itself.",
+      "evidence": [
+        "backend/main.mo (settingsMap defined as `let` and `.add(...)` used without reassignment; `Runtime.trap` for anonymous on save/reset)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend method to fetch all users' settings (`getAllSettings`) and a frontend hook to call it (`useGetAllSettings`).",
+      "reason": "The BuildRequest only asks for per-user get/set preferences; exposing an API to retrieve all principals' settings is not requested and may be an unintended admin/diagnostic feature.",
+      "evidence": [
+        "backend/main.mo (public shared func getAllSettings)",
+        "frontend/src/hooks/useQueries.ts (useGetAllSettings calling actor.getAllSettings)"
+      ]
+    },
+    {
+      "description": "Caffeine.ai footer attribution and outbound link with UTM parameters.",
+      "reason": "Not requested in the BuildRequest UI/UX requirements.",
+      "evidence": [
+        "frontend/src/pages/CricketCinematicScenePage.tsx (Footer Attribution section linking to caffeine.ai)"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/overlay/PerformanceBadge.tsx",
+    "frontend/src/components/overlay/SceneOverlayControls.tsx",
+    "frontend/src/components/promo/PromoPreview.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSceneSettings.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CricketCinematicScenePage.tsx",
+    "frontend/src/scene/CricketSceneCanvas.tsx",
+    "frontend/src/scene/atmosphere/StadiumHaze.tsx",
+    "frontend/src/scene/camera/useCinematicCamera.ts",
+    "frontend/src/scene/effects/ContactParticles.tsx",
+    "frontend/src/scene/environment/StadiumEveningEnvironment.tsx",
+    "frontend/src/scene/lighting/EveningFloodlights.tsx",
+    "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+    "frontend/src/scene/objects/CricketBall.tsx",
+    "frontend/src/scene/perf/useRenderSettings.ts",
+    "frontend/src/scene/postfx/PostProcessingStack.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mobile Cricket Game 2026 — Mobile-optimized cinematic 3D batting scene (SPA)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-page, mobile-optimized 3D cricket cinematic scene (batsman, bat, ball at contact; stadium under evening floodlights; blurred crowd background).",
+      "acceptanceCriteria": [
+        "On load, users see a 3D scene with a batsman, bat, and ball at contact moment, plus stadium environment.",
+        "Scene is usable on mobile screen sizes without UI overlap or unreadable composition."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add/confirm 3D rendering dependencies needed for a mobile-friendly 3D game scene (3D game) (e.g., Three.js + React renderer and optional lightweight postprocessing utilities) and ensure build scripts remain compatible with the existing template."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the SPA root component that renders the single cinematic scene page (no additional top-level routes), including layout shell and safe-area spacing for mobile."
+        },
+        {
+          "path": "frontend/src/pages/CricketCinematicScenePage.tsx",
+          "operation": "create",
+          "description": "Implement the single-page experience: full-bleed 3D canvas backdrop, minimal overlay UI container, and a loading state that can show the promotional hero poster (wired in REQ-8)."
+        },
+        {
+          "path": "frontend/src/scene/CricketSceneCanvas.tsx",
+          "operation": "create",
+          "description": "Create the 3D canvas wrapper configured for mobile performance (adaptive device pixel ratio, antialias strategy, and resize handling) and mount the stadium + batsman + ball-at-contact composition."
+        },
+        {
+          "path": "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+          "operation": "create",
+          "description": "Create a lightweight 3D batsman + bat rig posed mid-lofted shot at bat/ball contact, ensuring the foreground silhouette reads well on small screens (mobile-first composition)."
+        },
+        {
+          "path": "frontend/src/scene/objects/CricketBall.tsx",
+          "operation": "create",
+          "description": "Create the cricket ball object positioned at the contact point with a visible seam and subtle rotation/motion impression suited for mobile (avoid heavy postprocessing)."
+        },
+        {
+          "path": "frontend/src/scene/environment/StadiumEveningEnvironment.tsx",
+          "operation": "create",
+          "description": "Create the stadium environment: pitch/crease, boundary, floodlight structures, and a simplified crowd backdrop that can be softly blurred/defocused to keep the batsman readable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a cinematic third-person close camera with slight low-angle hero framing and shallow depth of field while keeping batsman/bat/ball readable on phones.",
+      "acceptanceCriteria": [
+        "Camera framing matches a close third-person view with a subtle low angle.",
+        "Depth-of-field effect is present but does not obscure the batsman’s face, bat/ball contact point, or ball."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/scene/camera/useCinematicCamera.ts",
+          "operation": "create",
+          "description": "Implement camera presets and default hero framing (third-person close, slight low angle), including mobile-aware framing adjustments (FOV, distance) to maintain readability."
+        },
+        {
+          "path": "frontend/src/scene/postfx/PostProcessingStack.tsx",
+          "operation": "create",
+          "description": "Add a lightweight post-processing stack that supports shallow depth-of-field and subtle motion/softness, with guardrails to preserve clarity at the face/contact point on mobile."
+        },
+        {
+          "path": "frontend/src/scene/CricketSceneCanvas.tsx",
+          "operation": "modify",
+          "description": "Wire the cinematic camera controller and post-processing stack into the 3D canvas, ensuring the default view matches the required hero angle on initial load."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Achieve mobile-friendly realism for character/ball materials: natural face (non-uncanny), subtle sweat, clean eye reflections, realistic beard/hair; jersey folds with simplified logos; ball seam and subtle motion impression.",
+      "acceptanceCriteria": [
+        "Character materials avoid harsh/over-sharpened skin detail; face reads naturally at typical mobile viewing sizes.",
+        "Ball seam is visible and a subtle motion/rotation impression is present without heavy post-processing.",
+        "Uniform shows fold detail and logos/markings remain simple and not visually noisy."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/scene/materials/CharacterMaterials.ts",
+          "operation": "create",
+          "description": "Define mobile-friendly material presets for skin (natural roughness/specular), sweat sheen, eyes (clean reflections), beard/hair approximation, and jersey fabric with simplified logo decals/markings."
+        },
+        {
+          "path": "frontend/src/scene/materials/BallMaterials.ts",
+          "operation": "create",
+          "description": "Define cricket ball materials emphasizing seam readability and subtle specular highlights; include a lightweight technique for subtle rotation/motion impression without heavy full-screen effects."
+        },
+        {
+          "path": "frontend/src/scene/objects/BatsmanContactMoment.tsx",
+          "operation": "modify",
+          "description": "Apply the character material presets (skin/sweat/eyes/hair/jersey) and ensure the pose and shading preserve facial and contact-point readability on mobile."
+        },
+        {
+          "path": "frontend/src/scene/objects/CricketBall.tsx",
+          "operation": "modify",
+          "description": "Apply ball material presets and implement subtle rotation/motion cues suitable for mobile performance (avoid aggressive blur)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement evening stadium floodlight lighting with balanced contrast plus subtle, mobile-friendly atmosphere (haze/volumetric impression) and pitch contact particles.",
+      "acceptanceCriteria": [
+        "Lighting reads as evening/floodlit with no crushed blacks or blown highlights on mobile.",
+        "Atmosphere/particles are subtle and do not cause noticeable frame drops on typical mobile devices."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/scene/lighting/EveningFloodlights.tsx",
+          "operation": "create",
+          "description": "Create a soft cinematic floodlight lighting setup (key/fill/rim) tuned for mobile readability (balanced contrast, controlled shadows)."
+        },
+        {
+          "path": "frontend/src/scene/atmosphere/StadiumHaze.tsx",
+          "operation": "create",
+          "description": "Add a lightweight haze/atmosphere layer (subtle volumetric impression) that supports an evening stadium feel while remaining performant in mobile browsers."
+        },
+        {
+          "path": "frontend/src/scene/effects/ContactParticles.tsx",
+          "operation": "create",
+          "description": "Add subtle pitch/contact particle effects at the bat/ball moment (sparks/dust-like particles), capped to a mobile-safe particle count and update rate."
+        },
+        {
+          "path": "frontend/src/scene/CricketSceneCanvas.tsx",
+          "operation": "modify",
+          "description": "Wire in evening floodlights, haze, and contact particles into the scene graph; ensure defaults are conservative for mobile performance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add an unobtrusive mobile UI overlay: rotate/zoom help + one-tap reset to hero camera, and a Quality/Performance toggle that adjusts rendering settings.",
+      "acceptanceCriteria": [
+        "Users can adjust view and reset to the default cinematic camera.",
+        "A visible Quality/Performance toggle changes at least resolution/pixel ratio and/or post-processing intensity.",
+        "UI remains readable and unobtrusive on phone screens."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/overlay/SceneOverlayControls.tsx",
+          "operation": "create",
+          "description": "Create the minimal overlay UI for camera help, zoom/rotate hints, a reset button, and a Quality/Performance toggle. Use the shadcn-ui components (e.g., Button, Toggle/ToggleGroup, Dropdown/Popover as appropriate) to keep UI consistent and accessible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/overlay/PerformanceBadge.tsx",
+          "operation": "create",
+          "description": "Add a small, unobtrusive indicator of the current mode (Quality/Performance/Balanced) suitable for mobile. Use shadcn-ui styling primitives where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/scene/perf/useRenderSettings.ts",
+          "operation": "create",
+          "description": "Implement a render settings controller that maps the UI toggle to concrete settings (device pixel ratio/resolution scale and post-processing intensity), with mobile-safe defaults."
+        },
+        {
+          "path": "frontend/src/scene/CricketSceneCanvas.tsx",
+          "operation": "modify",
+          "description": "Apply render settings changes (pixel ratio/resolution and post-processing intensity) in the 3D canvas and ensure the reset control returns the camera to the default hero angle."
+        },
+        {
+          "path": "frontend/src/pages/CricketCinematicScenePage.tsx",
+          "operation": "modify",
+          "description": "Wire the overlay controls into the page so they are visible but do not obstruct the cinematic framing on typical phone aspect ratios (use safe-area aware positioning)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Persist and reload user scene preferences (render quality + camera preset) using the existing backend interface when authenticated, with anonymous fallback to local defaults/local storage.",
+      "acceptanceCriteria": [
+        "When signed in, the app saves and reloads the user’s selected preferences across refreshes.",
+        "When not signed in, the app still works and uses local defaults (and/or local storage) without errors.",
+        "Backend exposes stable methods for get/set preferences and returns expected values."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSceneSettings.ts",
+          "operation": "create",
+          "description": "Create a hook that loads/saves SceneSettings using the existing actor from useActor, and falls back to localStorage when the user is anonymous (or when actor is unavailable), without breaking the scene."
+        },
+        {
+          "path": "frontend/src/components/overlay/SceneOverlayControls.tsx",
+          "operation": "modify",
+          "description": "Connect the Quality/Performance toggle and camera preset/reset interactions to the persisted SceneSettings (via the new hook) so selections are restored on reload when authenticated and safely default when anonymous. Use shadcn-ui components to keep interactions consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/scene/camera/useCinematicCamera.ts",
+          "operation": "modify",
+          "description": "Accept an externally provided camera preset from persisted settings and expose a reset action that also updates the persisted settings appropriately."
+        },
+        {
+          "path": "frontend/src/scene/perf/useRenderSettings.ts",
+          "operation": "modify",
+          "description": "Accept an externally provided render quality from persisted settings and expose an update action that can be saved back through the settings hook."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create and apply a distinctive cinematic sports-game UI theme (typography, colors, spacing) consistently across the app shell and overlay UI (avoid generic blue/purple palette).",
+      "acceptanceCriteria": [
+        "UI uses a consistent theme (colors, typography, spacing) aligned with a cinematic sports presentation.",
+        "Theme does not rely on a generic blue/purple gradient look."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define the global theme tokens (Tailwind CSS variables) and base styles for a cinematic sports aesthetic (e.g., charcoal/graphite backgrounds, warm floodlight gold accents, turf green secondary accents), ensuring readable mobile typography and consistent spacing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the cinematic palette and typography scale while keeping compatibility with existing shadcn-ui token usage (avoid default blue/purple look)."
+        },
+        {
+          "path": "frontend/src/pages/CricketCinematicScenePage.tsx",
+          "operation": "modify",
+          "description": "Apply the themed UI shell styling around the scene (header/footer/overlay containers if present), ensuring all user-facing text remains English and the theme is consistent across components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Include generated static promotional hero/banner and app icon assets under frontend/public/assets/generated and render them in the app without backend image routing.",
+      "acceptanceCriteria": [
+        "Generated images exist at frontend/public/assets/generated and are referenced directly by the frontend.",
+        "App displays the hero/banner image somewhere in the UI (e.g., during loading or in a gallery/preview section).",
+        "No backend endpoints are used to serve or transform these images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/cricket-hero-banner.dim_3840x2160.png",
+          "operation": "create",
+          "description": "Add the generated promotional hero/banner artwork as a static frontend asset at frontend/public/assets/generated/cricket-hero-banner.dim_3840x2160.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/cricket-app-icon.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated app icon artwork as a static frontend asset at frontend/public/assets/generated/cricket-app-icon.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/components/promo/PromoPreview.tsx",
+          "operation": "create",
+          "description": "Create a small promo/preview UI section that displays the hero banner and app icon from frontend/public/assets/generated (static references only). Use shadcn-ui components (e.g., Card, AspectRatio) for layout consistency. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CricketCinematicScenePage.tsx",
+          "operation": "modify",
+          "description": "Render the hero/banner image as a loading/placeholder poster while the 3D scene initializes and include the promo preview section somewhere non-disruptive to the cinematic experience (no backend image serving or transformation)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Reference the generated app icon for the browser tab/app-like appearance by wiring the static asset frontend/public/assets/generated/cricket-app-icon.dim_1024x1024.png in the document head (static file reference only)."
+        }
+      ]
+    }
+  ]
+}

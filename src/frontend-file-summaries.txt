@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with cinematic sports theme using OKLCH colors (charcoal backgrounds, warm floodlight gold, turf green), custom animations, and mobile-safe area utilities.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with cinematic sports palette, Inter font family, custom shadows (stadium, floodlight), and minimal border radius.",
+  "frontend/index.html": "HTML entry point with mobile viewport settings, app icon references, Inter font preload, and proper meta tags for PWA-like experience.",
+  "frontend/src/App.tsx": "Root component wrapping the cricket scene page with ThemeProvider (dark mode default) for consistent theming.",
+  "frontend/src/pages/CricketCinematicScenePage.tsx": "Main page component orchestrating the 3D scene canvas, overlay controls, loading poster (hero banner), promo preview section, and footer attribution.",
+  "frontend/src/scene/CricketSceneCanvas.tsx": "React Three Fiber canvas wrapper with mobile-optimized settings, scene composition including THREE import for fog support, and ready callback.",
+  "frontend/src/scene/objects/BatsmanContactMoment.tsx": "3D batsman character with simplified humanoid geometry (body, head, helmet, arms, legs, pads, bat) posed mid-shot with subtle breathing animation.",
+  "frontend/src/scene/objects/CricketBall.tsx": "Cricket ball with visible seam (torus geometry), rotation animation, and trailing spheres for mobile-friendly motion blur effect.",
+  "frontend/src/scene/environment/StadiumEveningEnvironment.tsx": "Stadium environment with cricket pitch, crease lines, boundary, simplified stands, blurred crowd boxes, floodlight towers, and sky backdrop.",
+  "frontend/src/scene/lighting/EveningFloodlights.tsx": "Cinematic lighting setup with warm floodlights (directional, spot), ambient base, rim light for hero silhouette, and hemisphere ground bounce.",
+  "frontend/src/scene/atmosphere/StadiumHaze.tsx": "Lightweight particle-based haze effect with proper Three.js Points type import for type safety.",
+  "frontend/src/scene/effects/ContactParticles.tsx": "Subtle contact particles at bat/ball position with proper Three.js Points type import for type safety.",
+  "frontend/src/scene/postfx/PostProcessingStack.tsx": "Lightweight post-processing using Three.js Fog (imported directly) as a mobile-friendly alternative to depth-of-field, creating subtle depth effect without heavy libraries.",
+  "frontend/src/scene/camera/useCinematicCamera.ts": "Hook managing camera presets (default hero angle, third-person, first-person, isometric) with reset functionality and settings persistence.",
+  "frontend/src/scene/perf/useRenderSettings.ts": "Hook providing render quality configurations (performance/balanced/quality) with adaptive pixel ratio, antialiasing, and post-processing intensity.",
+  "frontend/src/hooks/useSceneSettings.ts": "Hook managing scene settings persistence via backend (when authenticated) or localStorage (anonymous), with load/update/reset operations.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for fetching all user settings from backend (admin/debug use case).",
+  "frontend/src/components/overlay/SceneOverlayControls.tsx": "Mobile-friendly overlay UI with expandable controls (settings toggle, camera reset, quality toggle) and help text for camera interaction.",
+  "frontend/src/components/overlay/PerformanceBadge.tsx": "Small badge displaying current render quality mode (Performance/Balanced/Quality) with appropriate icon and color coding.",
+  "frontend/src/components/promo/PromoPreview.tsx": "Expandable bottom drawer showing hero banner and app icon preview with toggle button for non-intrusive promotional content display."
+}

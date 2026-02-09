@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile Cricket Game 2026: a cross-platform (Android & iOS) 3D mobile cricket game emphasizing cinematic, realistic-yet-optimized visuals suitable for trailers/Play Store feature imagery.",
+  "architectural_notes": [
+    "Target a 3D cross-platform mobile stack (Android & iOS) with a focus on high realism under tight performance budgets (optimized textures/effects)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cinematic cricket gameplay hero banner under stadium floodlights with a star batsman mid-lofted shot, bat-ball contact frozen, soft crowd blur, mobile-optimized realism (cricket-hero-banner.dim_3840x2160.png)\n- Minimal cinematic cricket app icon with a batsman silhouette and ball seam motif, high contrast, no text (cricket-app-icon.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-app-that-presents-an-interactive-mobile-optimized-3d-cricket-cinematic-gameplay-scene-a-star-batsman-in-the-foreground-captured-mid-lofted-shot-at-the-instant-of-bat-ball-contact-in-a-modern-international-stadium-under-evening-floodlights-with-the-crowd-softly-blurred-in-the-background",
+      "title": "Create a single-page app that presents an interactive, mobile-optimized 3D cricket “cinematic gameplay” scene: a star batsman in the foreground captured mid-lofted shot at the instant of bat/ball contact, in a modern international stadium under evening floodlights with the crowd softly blurred in the background.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-specified-cinematic-camera-and-readability-goals-third-person-close-gameplay-camera-slight-low-angle-hero-framing-shallow-depth-of-field-that-keeps-the-batsman-bat-and-ball-clearly-readable-on-phone-screens",
+      "title": "Implement the specified cinematic camera and readability goals: third-person close gameplay camera, slight low-angle “hero” framing, shallow depth of field that keeps the batsman, bat, and ball clearly readable on phone screens.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-match-the-requested-visual-realism-while-staying-mobile-friendly-natural-looking-face-no-uncanny-look-no-overly-sharp-pores-subtle-sweat-clean-eye-reflections-realistic-beard-hair-jersey-fabric-folds-with-simplified-logos-cricket-ball-with-visible-seam-and-subtle-rotation-motion-blur-appropriate-for-mobile",
+      "title": "Match the requested visual realism while staying “mobile-friendly”: natural-looking face (no uncanny look, no overly sharp pores), subtle sweat, clean eye reflections, realistic beard/hair; jersey fabric folds with simplified logos; cricket ball with visible seam and subtle rotation/motion blur appropriate for mobile.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-evening-stadium-lighting-and-atmosphere-soft-cinematic-lighting-under-floodlights-balanced-contrast-clear-visibility-on-small-screens-no-extreme-shadows-include-lightweight-atmosphere-effects-gentle-haze-soft-volumetric-impression-and-subtle-pitch-particles-at-contact-moment-while-keeping-performance-suitable-for-mobile-browsers",
+      "title": "Implement evening stadium lighting and atmosphere: soft cinematic lighting under floodlights, balanced contrast (clear visibility on small screens), no extreme shadows; include lightweight atmosphere effects (gentle haze/soft volumetric impression) and subtle pitch particles at contact moment while keeping performance suitable for mobile browsers.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-minimal-ui-overlay-for-mobile-users-that-does-not-disrupt-the-cinematic-scene-controls-help-for-rotating-zooming-the-camera-and-a-one-tap-reset-to-the-default-hero-angle-plus-a-basic-performance-toggle-e-g-quality-vs-performance-that-adjusts-rendering-settings",
+      "title": "Add a minimal UI overlay for mobile users that does not disrupt the cinematic scene: controls/help for rotating/zooming the camera (and a one-tap reset to the default hero angle), plus a basic “Performance” toggle (e.g., Quality vs Performance) that adjusts rendering settings.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-backend-provide-a-small-motoko-api-to-persist-and-fetch-user-preferences-for-the-scene-e-g-last-selected-quality-performance-mode-and-last-selected-camera-preset-keyed-by-the-authenticated-principal-when-signed-in-with-a-sensible-fallback-for-anonymous-users",
+      "title": "(Backend) Provide a small Motoko API to persist and fetch user preferences for the scene (e.g., last selected Quality/Performance mode and last selected camera preset), keyed by the authenticated principal when signed in, with a sensible fallback for anonymous users.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-distinctive-visual-theme-for-the-app-s-ui-shell-layout-typography-color-system-that-fits-a-cinematic-sports-game-trailer-aesthetic-and-apply-it-consistently-across-the-overlay-ui-components-and-any-surrounding-page-elements-avoid-a-blue-purple-default-palette",
+      "title": "Add a coherent, distinctive visual theme for the app’s UI shell (layout, typography, color system) that fits a cinematic sports-game trailer aesthetic, and apply it consistently across the overlay UI components and any surrounding page elements (avoid a blue/purple default palette).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-static-promotional-artwork-assets-matching-the-cinematic-scene-direction-hero-banner-and-app-icon-store-them-under-frontend-public-assets-generated-and-render-them-in-the-app-e-g-as-a-loading-placeholder-poster-and-as-a-share-preview-section-without-routing-images-through-the-backend",
+      "title": "Generate and include static promotional artwork assets matching the cinematic scene direction (hero/banner and app icon), store them under frontend/public/assets/generated, and render them in the app (e.g., as a loading/placeholder poster and as a share/preview section) without routing images through the backend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a cross-platform (Android & iOS) 3D mobile cricket game app with a cinematic gameplay presentation.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement a dramatic batting gameplay scene (star batsman mid-lofted shot) with third-person close, slight low-angle hero camera and shallow DOF optimized for mobile readability.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Mobile-optimized realism: natural-looking character face/hair/sweat, realistic fabric folds with simplified logos, believable ball seam/rotation with light motion blur.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Evening stadium environment with floodlights and softly blurred crowd; soft cinematic lighting with balanced contrast and no extreme shadows.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Performance targets: high-quality 4K source renders scalable down to mobile, with mobile-friendly effects (light haze/volumetrics/particles) and optimized textures for mobile GPU.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "3d",
+  "projectName": "Mobile Cricket Game 2026",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
